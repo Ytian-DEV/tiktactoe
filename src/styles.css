@@ -1,74 +1,107 @@
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 body {
-  font-family: sans-serif;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #ec008c 50%, #ff4da6 75%, #ff99cc 100%);
+  background-size: 400% 400%;
+  animation: subtleGradient 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+@keyframes subtleGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.game-container {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  max-width: 600px;
+  width: 95%;
   margin: 20px;
-  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-h1 {
-  margin-top: 0;
-  font-size: 22px;
-}
-
-h2 {
-  margin-top: 0;
-  font-size: 20px;
-}
-
-h3 {
-  margin-top: 0;
-  font-size: 18px;
-}
-
-h4 {
-  margin-top: 0;
-  font-size: 16px;
-}
-
-h5 {
-  margin-top: 0;
-  font-size: 14px;
-}
-
-h6 {
-  margin-top: 0;
-  font-size: 12px;
-}
-
-code {
-  font-size: 1.2em;
-}
-
-ul {
-  padding-inline-start: 20px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: sans-serif;
-  margin: 20px;
-  padding: 0;
-}
-
-.square {
-  background: #fff;
-  border: 1px solid #999;
-  float: left;
-  font-size: 24px;
-  font-weight: bold;
-  line-height: 34px;
-  height: 34px;
-  margin-right: -1px;
-  margin-top: -1px;
-  padding: 0;
+.game-header {
   text-align: center;
-  width: 34px;
+  margin-bottom: 30px;
+}
+
+.game-header h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  background: linear-gradient(45deg, #ff4da6, #ff99cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1px;
+}
+
+.reset-button {
+  background: linear-gradient(45deg, #ff4da6, #ec008c);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(236, 0, 140, 0.3);
+}
+
+.reset-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(236, 0, 140, 0.4);
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status {
+  margin-bottom: 20px;
+  font-size: 1em;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.board {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: inline-block;
 }
 
 .board-row:after {
@@ -77,14 +110,244 @@ body {
   display: table;
 }
 
-.status {
-  margin-bottom: 10px;
+.square {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  float: left;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 70px;
+  height: 70px;
+  width: 70px;
+  margin-right: -2px;
+  margin-top: -2px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  color: white;
 }
-.game {
-  display: flex;
-  flex-direction: row;
+
+.square:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+.square:active {
+  transform: scale(0.95);
+}
+
+/* Fixed square sizes for consistent appearance */
+@media (max-width: 480px) {
+  .square {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 481px) {
+  .square {
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    font-size: 40px;
+  }
+}
+
+/* X and O specific styling */
+.square[data-value="X"] {
+  color: #ff4da6; /* Pink for X */
+  text-shadow: 0 0 10px rgba(255, 77, 166, 0.5);
+}
+
+.square[data-value="O"] {
+  color: #00ffcc; /* Cyan for O */
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+}
+
+/* Win highlighting effects */
+.board.x-wins .square[data-value="X"] {
+  background: linear-gradient(135deg, #ff4da6, #ec008c);
+  color: white;
+  border-color: #ec008c;
+  box-shadow: 0 0 15px rgba(255, 77, 166, 0.6);
+}
+
+.board.o-wins .square[data-value="O"] {
+  background: linear-gradient(135deg, #00ffcc, #00cc99);
+  color: white;
+  border-color: #00cc99;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+}
+
+.board.no-winner .square {
+  background: rgba(255, 77, 77, 0.2);
+  border-color: rgba(255, 77, 77, 0.4);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .game-info {
-  margin-left: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-info h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  text-align: center;
+  color: #ff4da6;
+}
+
+.game-info ol {
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.game-info li {
+  margin-bottom: 6px;
+  list-style: none;
+}
+
+.game-info button {
+  width: 100%;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: white;
+  text-align: left;
+}
+
+.game-info button:hover {
+  background: rgba(255, 77, 166, 0.3);
+  border-color: rgba(255, 77, 166, 0.5);
+}
+
+.game-info button:active {
+  transform: scale(0.98);
+}
+
+/* Scrollbar styling */
+.game-info ol::-webkit-scrollbar {
+  width: 6px;
+}
+
+.game-info ol::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.game-info ol::-webkit-scrollbar-thumb {
+  background: rgba(255, 77, 166, 0.5);
+  border-radius: 3px;
+}
+
+.game-info ol::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 77, 166, 0.7);
+}
+
+/* Desktop layout - side by side */
+@media (min-width: 768px) {
+  .game {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  
+  .game-info {
+    flex: 0 0 250px;
+    margin-top: 0;
+  }
+  
+  .board-container {
+    flex: 1;
+  }
+}
+
+/* Ensure board is always centered and consistent */
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.board-row {
+  display: flex;
+}
+
+
+/* Winning tile glow effects - remove the winning line styles and replace with this */
+.board.x-wins .square[data-value="X"].winning-tile {
+  background: linear-gradient(135deg, #ff4da6, #ec008c);
+  color: white;
+  border-color: #ec008c;
+  box-shadow: 
+    0 0 25px rgba(255, 77, 166, 0.8),
+    0 0 50px rgba(255, 77, 166, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+  animation: pulseGlow 1.5s ease-in-out infinite alternate;
+}
+
+.board.o-wins .square[data-value="O"].winning-tile {
+  background: linear-gradient(135deg, #00ffcc, #00cc99);
+  color: white;
+  border-color: #00cc99;
+  box-shadow: 
+    0 0 25px rgba(0, 255, 204, 0.8),
+    0 0 50px rgba(0, 255, 204, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+  animation: pulseGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    box-shadow: 
+      0 0 20px rgba(255, 77, 166, 0.6),
+      0 0 40px rgba(255, 77, 166, 0.3),
+      inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+  }
+  to {
+    box-shadow: 
+      0 0 30px rgba(255, 77, 166, 1),
+      0 0 60px rgba(255, 77, 166, 0.6),
+      inset 0 0 20px rgba(255, 255, 255, 0.4);
+    transform: scale(1.15);
+  }
+}
+
+/* For O wins */
+.board.o-wins .square[data-value="O"].winning-tile {
+  animation: pulseGlowO 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlowO {
+  from {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 204, 0.6),
+      0 0 40px rgba(0, 255, 204, 0.3),
+      inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+  }
+  to {
+    box-shadow: 
+      0 0 30px rgba(0, 255, 204, 1),
+      0 0 60px rgba(0, 255, 204, 0.6),
+      inset 0 0 20px rgba(255, 255, 255, 0.4);
+    transform: scale(1.15);
+  }
 }
